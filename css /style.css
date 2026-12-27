@@ -176,3 +176,43 @@ footer a:hover {
     font-size: 1.8rem;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+    /* 修复背景轮播层全屏显示，防止高度塌陷 */
+    .slideshow, .overlay {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+    }
+    .overlay {
+      z-index: -1;
+    }
+    .slideshow .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* 适配多出留言框后的页面滚动与垂直空间 */
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
