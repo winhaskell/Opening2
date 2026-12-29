@@ -1,0 +1,43 @@
+<script>
+document.getElementById('comingSoonForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const btn = document.getElementById('sendBtn');
+  const status = document.getElementById('formStatus');
+  const nameInput = document.getElementById('guestName');
+  const msgInput = document.getElementById('guestMessage');
+
+  btn.innerText = '正在发送...';
+  btn.disabled = true;
+
+  try {
+    // 已为你填入申请好的专属 Formspree 地址
+    const response = await fetch('https://formspree.io/f/mkjbykdb', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        来源页面: 'https://chenmujun.com',
+        访客称呼: nameInput.value.trim() || '匿名访客',
+        留言内容: msgInput.value.trim()
+      })
+    });
+
+    if (response.ok) {
+      status.innerText = '✓ 留言已成功送达！全新体验启幕时我们将第一时间与您联系。';
+      status.style.display = 'block';
+      msgInput.value = '';
+      btn.innerText = '已发送';
+    } else {
+      throw new Error('发送失败');
+    }
+  } catch (error) {
+    status.innerText = '抱歉，发送遇到网络波动，请稍后再试。';
+    status.style.display = 'block';
+    btn.innerText = '发送留言';
+    btn.disabled = false;
+  }
+});
+</script>
